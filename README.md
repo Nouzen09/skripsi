@@ -67,3 +67,4 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 # sistem-akademik-sekolah
 # sistem-akademik-sekolah-v2
 # sistem-akademik-bimbel
+# sistem-persuratan-desa
