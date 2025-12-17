@@ -17,8 +17,8 @@
                                 </div>
                             </div>
                             <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                <h6 class="text-muted font-semibold">Total Siswa</h6>
-                                <h6 class="font-extrabold mb-0">{{ $statsOverview['total_siswa'] }}</h6>
+                                <h6 class="text-muted font-semibold">Total Surat</h6>
+                                <h6 class="font-extrabold mb-0">{{ $overview['totalSurat'] }}</h6>
                             </div>
                         </div>
                     </div>
@@ -34,8 +34,8 @@
                                 </div>
                             </div>
                             <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                <h6 class="text-muted font-semibold">Tugas Berjalan</h6>
-                                <h6 class="font-extrabold mb-0">{{ $statsOverview['tugas_berjalan'] }}</h6>
+                                <h6 class="text-muted font-semibold">Surat Masuk</h6>
+                                <h6 class="font-extrabold mb-0">{{ $overview['totalSuratMasuk'] }}</h6>
                             </div>
                         </div>
                     </div>
@@ -51,8 +51,8 @@
                                 </div>
                             </div>
                             <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
-                                <h6 class="text-muted font-semibold">Pemebelajaran Aktif</h6>
-                                <h6 class="font-extrabold mb-0">{{ $statsOverview['pembelajaran_berjalan'] }}</h6>
+                                <h6 class="text-muted font-semibold">Surat Keluar</h6>
+                                <h6 class="font-extrabold mb-0">{{ $overview['totalSuratKeluar'] }}</h6>
                             </div>
                         </div>
                     </div>
@@ -60,55 +60,53 @@
             </div>
             <div class="col-6 col-lg-3 col-md-6">
                 <div class="card">
-                    <div class="card-body py-4 px-4">
+                    <div class="card-body px-4 py-4-5">
                         <div class="d-flex align-items-center">
                             <div class="avatar avatar-xl">
-                                <img src="/assets/compiled/jpg/1.jpg" alt="Face 1">
+                                <img src="/assets/compiled/jpg/2.jpg" alt="Face 1">
                             </div>
                             <div class="ms-3 name">
-                                <h5 class="font-bold">{{ $statsOverview['profile_admin']->name }}</h5>
-                                <h6 class="text-muted mb-0">{{ $statsOverview['profile_admin']->username }}</h6>
+                                <h5 class="font-bold">Admin</h5>
+                                <h6 class="text-muted mb-0">admin</h6>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h4>Daftar Tugas dan Pembalajaran Berjalan</h4>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="table table-hover table-lg">
-                            <thead>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>Surat Terbaru</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-lg">
+                        <thead>
+                            <tr>
+                                <th>Kategori Surat</th>
+                                <th>Nomor Surat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($tableLetters as $letter)
                                 <tr>
-                                    <th>Judul</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($tablePembelajaranTugasAktif['pembelajaran'] as $p)
-                                <tr>
-                                    <td>
+                                    <td class="col-6">
                                         <div class="d-flex align-items-center">
-                                            <p class="mb-0">{{ $p->judul }}</p>
+                                            <div class="avatar avatar-md">
+                                                <img src="/images/{{ $letter->direction === 'incoming' ? 'incoming-letter.png' : 'outgoing-letter.png' }}" alt="Surat Icon">
+                                            </div>
+                                            <p class="font-bold ms-3 mb-0">{{ $letter->direction === 'incoming' ? 'Surat Masuk' : 'Surat Keluar' }}</p>
                                         </div>
                                     </td>
-                                </tr>
-                                @endforeach
-                                @foreach($tablePembelajaranTugasAktif['tugas'] as $t)
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center">
-                                            <p class="mb-0">{{ $t->judul }}</p>
-                                        </div>
+                                    <td class="col-auto">
+                                        <p class="mb-0">{{ $letter->letter_number }}</p>
                                     </td>
                                 </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

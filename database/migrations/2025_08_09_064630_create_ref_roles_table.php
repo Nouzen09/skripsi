@@ -13,14 +13,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ref_role', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->string('role_name');
         });
 
         DB::table('ref_role')->insert([
             ['id' => 1, 'role_name' => 'Admin'],
-            ['id' => 2, 'role_name' => 'Guru'],
-            ['id' => 3, 'role_name' => 'Siswa'],
+            ['id' => 2, 'role_name' => 'Staff'],
         ]);
     }
 

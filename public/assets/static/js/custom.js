@@ -246,6 +246,7 @@ function initializeDataTable(tableSelector, ajaxRoute, columnsConfig) {
     responsive: true,
     processing: true,
     serverSide: true,
+    autoWidth: false,
     ajax: ajaxRoute,
     columns: columnsConfig,
     language: {
@@ -261,6 +262,47 @@ function initializeDataTable(tableSelector, ajaxRoute, columnsConfig) {
 
   return table;
 }
+
+function initializeFilterDataTable(selector, route, columns) {
+
+  // kalau sudah ada, hancurkan dulu biar config baru kepakai
+  if ($.fn.DataTable.isDataTable(selector)) {
+    $(selector).DataTable().clear().destroy();
+  }
+
+  var table = $(selector).DataTable({
+    processing: true,
+    serverSide: true,
+    ajax: {
+      url: route,
+      type: "GET",
+      data: function (d) {
+        d.filter_category       = $('#filter_category').val();
+        d.filter_classification = $('#filter_classification').val();
+        d.filter_letter_type    = $('#filter_letter_type').val();
+        d.filter_start_date     = $('#filter_start_date').val();
+        d.filter_end_date       = $('#filter_end_date').val();
+      },
+      error: function (xhr) {
+        console.log("AJAX ERROR:", xhr.status, xhr.responseText);
+      }
+    },
+    columns: columns,
+    language: {
+      url: 'https://cdn.datatables.net/plug-ins/1.10.21/i18n/Indonesian.json',
+    }
+  });
+
+  table.off('draw.dtIcon').on('draw.dtIcon', function () {
+    const wrapper = $(selector + '_wrapper');
+    wrapper.find('.dataTables_paginate .previous a').html('<i class="ni ni-bold-left"></i>');
+    wrapper.find('.dataTables_paginate .next a').html('<i class="ni ni-bold-right"></i>');
+  });
+
+  return table;
+}
+
+
 
 function updateStatusAjax(url, table, status) {
     Swal.fire({
@@ -322,3 +364,17 @@ function convertHisToHi(timeString) {
     return null; // Or throw an error, depending on your error handling strategy
   }
 }
+
+function closeAlert() {
+  const alertBox = document.getElementById("alert-static-custom");
+  if (alertBox) {
+    // For a simple disappearance, use remove():
+    alertBox.remove(); 
+    
+    // Or add a 'hide' class for CSS-based hiding/fading:
+    // alertBox.classList.add("hide"); 
+  }
+}
+
+// Automatically call closeAlert function after 3000 milliseconds (3 seconds)
+setTimeout(closeAlert, 3000);

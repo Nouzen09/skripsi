@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -8,16 +8,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="/images/logo.png" type="image/png">
     <link rel="stylesheet" href="/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="/assets/compiled/css/app-dark.css">
+    {{-- <link rel="stylesheet" href="/assets/compiled/css/app-dark.css"> --}}
     <link rel="stylesheet" href="/assets/compiled/css/iconly.css">
     <link rel="stylesheet" href="/assets/static/css/custom.css">
     <link rel="stylesheet" href="/assets/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="/assets/compiled/css/table-datatable-jquery.css">
     <!-- <link rel="stylesheet" href="/assets/extensions/choices.js/public/assets/styles/choices.css"> -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script>
-        document.documentElement.setAttribute('data-bs-theme', 'light');
-    </script>
     @stack('styles')
     @stack('scripts')
     @routes
@@ -29,10 +26,11 @@
         <div id="sidebar">
             <div class="sidebar-wrapper active">
                 <div class="sidebar-header position-relative">
-                    <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
                         <div class="logo">
-                            <span class="fs-4">STAR-ONE EC</span>
+                            <img src="/images/logo.png" alt="Logo" srcset="" style="height: 80px;">
                         </div>
+                        <span class="fs-5">Sistem Persuratan Desa</span>
                         <div class="sidebar-toggler  x">
                             <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
                         </div>
@@ -49,47 +47,55 @@
                             </a>
                         </li>
                         <li
-                            class="sidebar-item has-sub {{ request()->is(['admin/siswa*', 'admin/guru*', 'admin/mapel*', 'admin/kelas*']) ? 'active' : '' }}">
+                            class="sidebar-item has-sub {{ request()->is('admin/letter-type*') || request()->is('admin/classification*') ? 'active' : '' }}">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi bi-stack"></i>
+                                <i class="bi bi-database-fill"></i>
                                 <span>Data Master</span>
                             </a>
-                            <ul class="submenu ">
+                            <ul class="submenu">
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.siswa.index') }}" class="submenu-link">Siswa</a>
+                                    <a href="{{ route('admin.letter-type.index') }}" class="submenu-link">Jenis Surat</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.guru.index') }}" class="submenu-link">Guru</a>
+                                    <a href="{{ route('admin.classification.index') }}" class="submenu-link">Klasifikasi Surat</a>
                                 </li>
                             </ul>
                         </li>
                         <li
-                            class="sidebar-item {{ request()->is('admin/nilai*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.nilai.index') }}" class='sidebar-link'>
-                                <i class="bi bi-card-checklist"></i>
-                                <span>Nilai Siswa</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-title">Kelola</li>
-                        <li
-                            class="sidebar-item {{ request()->is('admin/jadwal*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.jadwal.index') }}" class='sidebar-link'>
-                                <i class="bi bi-calendar-check"></i>
-                                <span>Jadwal</span>
-                            </a>
-                        </li>
-                        <li
-                            class="sidebar-item {{ request()->is('admin/pembelajaran*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.pembelajaran.index') }}" class='sidebar-link'>
-                                <i class="bi bi-person-video3"></i>
-                                <span>Pembelajaran</span>
-                            </a>
-                        </li>
-                        <li
-                            class="sidebar-item">
+                            class="sidebar-item has-sub {{ request()->is('admin/incoming-letter*') ? 'active' : '' }}">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi bi-pencil-fill"></i>
-                                <span>Tugas</span>
+                                <i class="bi bi-inbox-fill"></i>
+                                <span>Surat Masuk</span>
+                            </a>
+                            <ul class="submenu ">
+                                <li class="submenu-item">
+                                    <a href="{{ route('admin.incoming-letter.index') }}" class="submenu-link">Data Surat Masuk</a>
+                                </li>
+                                <li class="submenu-item">
+                                    <a href="{{ route('admin.incoming-letter.create') }}" class="submenu-link">Tambah Surat Masuk</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li
+                            class="sidebar-item has-sub {{ request()->is('admin/outgoing-letter*') ? 'active' : '' }}">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-send-fill"></i>
+                                <span>Surat Keluar</span>
+                            </a>
+                            <ul class="submenu ">
+                                <li class="submenu-item">
+                                    <a href="{{ route('admin.outgoing-letter.index') }}" class="submenu-link">Data Surat Keluar</a>
+                                </li>
+                                <li class="submenu-item">
+                                    <a href="{{ route('admin.outgoing-letter.create') }}" class="submenu-link">Tambah Surat Keluar</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li
+                            class="sidebar-item {{ request()->is('admin/letters*') ? 'active' : '' }}">
+                            <a href="{{ route('admin.letters.index') }}" class='sidebar-link'>
+                                <i class="bi bi-archive-fill"></i>
+                                <span>Arsip Surat</span>
                             </a>
                         </li>
                         <li class="sidebar-title">

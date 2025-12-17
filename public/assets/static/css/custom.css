@@ -1,3 +1,10 @@
+/* 
+Primary (Navbar/Sidebar): #166534 (Green Dark)
+Secondary (Button): #0F766E (Teal)
+Accent (Notif/Tag): #84CC16 (Lime)
+Background: #F7FEE7 (Soft Light)
+Text: #052E16 (Deep Green) 
+*/
 body {
     background-color: #f5f3f0 !important;
 }
@@ -21,26 +28,26 @@ body {
 
 
 .sidebar-item > button:hover{
-    background-color:#f0f1f5 !important
+    background-color:#0F766E !important
 }
 
 .sidebar-wrapper .menu .sidebar-item.active>.sidebar-link {
-    background-color: #ffc107 !important;
+    background-color: #166534 !important;
 }
 
 
 .sidebar-wrapper .menu .sidebar-item.active>.sidebar-link span{
-    color: #000 !important;
+    color: #fff !important;
 }
 
 .sidebar-wrapper .menu .sidebar-item.active>.sidebar-link svg, .sidebar-wrapper .menu .sidebar-item.active>.sidebar-link i {
-    fill: #000 !important;
-    color: #000 !important;
+    fill: #fff !important;
+    color: #fff !important;
 }
 
 .pagination.pagination-primary .page-item.active .page-link {
-    background-color: #ffc107 !important;
-    border-color: #ffc107 !important;
+    background-color: #166534 !important;
+    border-color: #166534 !important;
     box-shadow: 0 2px 5px rgba(67, 94, 190, .3);
 }
 

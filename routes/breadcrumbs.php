@@ -11,155 +11,74 @@ use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 // start admin
 // admin > dashboard
 Breadcrumbs::for('admin.dashboard', function (BreadcrumbTrail $trail) {
-    $trail->push('Pages', route('admin.dashboard'));
+    $trail->push('Dashboard', route('admin.dashboard'));
 });
 
-// admin > siswa
-Breadcrumbs::for('admin.siswa.index', function (BreadcrumbTrail $trail) {
+Breadcrumbs::for('admin.letter-type.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
-    $trail->push('Data Master Siswa', route('admin.siswa.index'));
+    $trail->push('Jenis Surat', route('admin.letter-type.index'));
 });
 
-// admin > guru
-Breadcrumbs::for('admin.guru.index', function (BreadcrumbTrail $trail) {
+Breadcrumbs::for('admin.classification.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
-    $trail->push('Data Master Guru', route('admin.guru.index'));
+    $trail->push('Klasifikasi Surat', route('admin.classification.index'));
 });
 
-// admin > jadwal
-Breadcrumbs::for('admin.jadwal.index', function (BreadcrumbTrail $trail) {
+Breadcrumbs::for('admin.incoming-letter.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
-    $trail->push('Jadwal', route('admin.jadwal.index'));
+    $trail->push('Surat Masuk', route('admin.incoming-letter.index'));
 });
 
-// admin > pembelajaran
-Breadcrumbs::for('admin.pembelajaran.index', function (BreadcrumbTrail $trail) {
+Breadcrumbs::for('admin.incoming-letter.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.incoming-letter.index');
+    $trail->push('Tambah', route('admin.incoming-letter.create'));
+});
+
+Breadcrumbs::for('admin.incoming-letter.edit', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.incoming-letter.index');
+    $trail->push('Ubah', route('admin.incoming-letter.edit', 'incoming_letter'));
+});
+
+Breadcrumbs::for('admin.incoming-letter.show', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.incoming-letter.index');
+    $trail->push('Detail', route('admin.incoming-letter.show', 'incoming_letter'));
+});
+
+Breadcrumbs::for('admin.incoming-letter.upload-file', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.incoming-letter.edit', 'incoming_letter');
+    $trail->push('Unggah Dokumen', route('admin.incoming-letter.upload-file', 'incoming_letter'));
+});
+
+Breadcrumbs::for('admin.outgoing-letter.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
-    $trail->push('Pembelajaran', route('admin.pembelajaran.index'));
+    $trail->push('Surat Keluar', route('admin.outgoing-letter.index'));
 });
 
-// admin > akun
-Breadcrumbs::for('admin.user.index', function (BreadcrumbTrail $trail) {
+Breadcrumbs::for('admin.outgoing-letter.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.outgoing-letter.index');
+    $trail->push('Tambah', route('admin.outgoing-letter.create'));
+});
+
+Breadcrumbs::for('admin.outgoing-letter.edit', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.outgoing-letter.index');
+    $trail->push('Ubah', route('admin.outgoing-letter.edit', 'outgoing_letter'));
+});
+
+Breadcrumbs::for('admin.outgoing-letter.show', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.outgoing-letter.index');
+    $trail->push('Detail', route('admin.outgoing-letter.show', 'outgoing_letter'));
+});
+
+Breadcrumbs::for('admin.outgoing-letter.upload-file', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.outgoing-letter.edit', 'outgoing_letter');
+    $trail->push('Unggah Dokumen', route('admin.outgoing-letter.upload-file', 'outgoing_letter'));
+});
+
+Breadcrumbs::for('admin.letters.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
-    $trail->push('Update Akun', route('admin.user.index'));
+    $trail->push('Arsip Surat', route('admin.letters.index'));
 });
 
-// admin > nilai
-Breadcrumbs::for('admin.nilai.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('admin.dashboard');
-    $trail->push('Nilai Siswa', route('admin.nilai.index'));
-});
 
-// admin > nilai > show
-Breadcrumbs::for('admin.nilai.show', function (BreadcrumbTrail $trail) {
-    $trail->parent('admin.nilai.index');
-    $trail->push('Detail', route('admin.nilai.show', 'id'));
-});
-
-// end admin
-
-// start guru
-// guru > dashboard
-Breadcrumbs::for('guru.dashboard', function (BreadcrumbTrail $trail) {
-    $trail->push('Pages', route('guru.dashboard'));
-});
-
-// guru > data siswa 
-Breadcrumbs::for('guru.siswa.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Daftar Siswa', route('guru.siswa.index'));
-});
-
-// guru > data jadwal 
-Breadcrumbs::for('guru.jadwal.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Daftar Jadwal', route('guru.jadwal.index'));
-});
-
-// guru > pembelajaran 
-Breadcrumbs::for('guru.pembelajaran.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Pembelajaran', route('guru.pembelajaran.index'));
-});
-
-// guru > tugas 
-Breadcrumbs::for('guru.tugas.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Tugas', route('guru.tugas.index'));
-});
-
-// guru > tugas > show 
-Breadcrumbs::for('guru.tugas.show', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.tugas.index');
-    $trail->push('Input Tugas', route('guru.tugas.show', 'id'));
-});
-
-// guru > akun
-Breadcrumbs::for('guru.user.edit-username', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Update Username', route('guru.user.edit-username'));
-});
-
-// guru > akun
-Breadcrumbs::for('guru.user.edit-password', function (BreadcrumbTrail $trail) {
-    $trail->parent('guru.dashboard');
-    $trail->push('Update Password', route('guru.user.edit-password'));
-});
-
-// end guru
-
-// start siswa
-// dashboard
-Breadcrumbs::for('siswa.dashboard', function (BreadcrumbTrail $trail) {
-    $trail->push('Pages', route('siswa.dashboard'));
-});
-
-// siswa > tugas
-Breadcrumbs::for('siswa.tugas.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.dashboard');
-    $trail->push('Daftar Tugas', route('siswa.tugas.index'));
-});
-
-// siswa > tugas >show
-Breadcrumbs::for('siswa.tugas.show', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.tugas.index');
-    $trail->push('Daftar Tugas', route('siswa.tugas.show', 'id'));
-});
-
-// siswa > tugas > materi
-Breadcrumbs::for('siswa.tugas.list-materi', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.tugas.index');
-    $trail->push('Materi', route('siswa.tugas.list-materi', 'mapel_id'));
-});
-
-// siswa > tugas > materi > detail materi
-Breadcrumbs::for('siswa.tugas.show-materi', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.tugas.list-materi');
-    $trail->push('Detail Materi', route('siswa.tugas.show-materi', 'materi_id'));
-});
-
-// siswa > pembelajaran
-Breadcrumbs::for('siswa.pembelajaran.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.dashboard');
-    $trail->push('Daftar Pembelajaran', route('siswa.pembelajaran.index'));
-});
-
-// siswa > akun
-Breadcrumbs::for('siswa.user.edit-username', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.dashboard');
-    $trail->push('Update Username', route('siswa.user.edit-username'));
-});
-
-// siswa > akun
-Breadcrumbs::for('siswa.user.edit-password', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.dashboard');
-    $trail->push('Update Password', route('siswa.user.edit-password'));
-});
-
-// siswa > nilai
-Breadcrumbs::for('siswa.nilai.index', function (BreadcrumbTrail $trail) {
-    $trail->parent('siswa.dashboard');
-    $trail->push('Daftar Nilai', route('siswa.nilai.index'));
-});
 
 // end siswa

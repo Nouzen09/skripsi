@@ -22,30 +22,10 @@ class DatabaseSeeder extends Seeder
             'role_id' => 1
         ]);
 
-        \App\Models\Guru::factory()->create([
-            'nama' => 'SIR SOFIANTO',
-            'tgl_lahir' => '1990-01-01',
-            'alamat' => 'Medan',
-        ]);
-        
-        \App\Models\Guru::factory()->create([
-            'nama' => 'MISS NAMIRA',
-            'tgl_lahir' => '1990-01-01',
-            'alamat' => 'Medan',
-        ]);
-
-        \App\Models\Guru::factory()->create([
-            'nama' => 'SIR DODI',
-            'tgl_lahir' => '1990-01-01',
-            'alamat' => 'Medan',
-        ]);
-
         $this->call([
-            SiswaSeeder::class,
-            JadwalSeeder::class,
-            PembelajaranSeeder::class,
-            TugasSeeder::class,
-            NilaiSeeder::class
+            LetterTypeSeeder::class,
+            ClassificationSeeder::class,
+            LetterSeeder::class,
         ]);
     }
 }
