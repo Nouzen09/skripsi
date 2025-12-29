@@ -21,14 +21,7 @@ class DashboardController extends Controller
      */
     public function index()
     {   
-        $letters = Letter::query();
-        $overview = [
-            'totalSurat' => $letters->count(),
-            'totalSuratMasuk' => $letters->incoming()->count(),
-            'totalSuratKeluar' => $letters->outgoing()->count(),
-        ];
-        $tableLetters = Letter::latest()->limit(5)->get();
-        return view('pages.admin.index', compact('overview', 'tableLetters'));
+        return view('pages.admin.index');
     }
 
     /**

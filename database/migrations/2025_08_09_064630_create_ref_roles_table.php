@@ -19,7 +19,7 @@ return new class extends Migration
 
         DB::table('ref_role')->insert([
             ['id' => 1, 'role_name' => 'Admin'],
-            ['id' => 2, 'role_name' => 'Staff'],
+            ['id' => 2, 'role_name' => 'Kepsek'],
         ]);
     }
 

@@ -36,8 +36,8 @@ class AjaxLoadController extends Controller
     public function getGuru(Request $request)
     {
         $searchTerm = $request->input('q');
-        $data = \App\Models\Guru::where('nama', 'LIKE', '%' . $searchTerm . '%')
-            ->get(['id', 'nama'])
+        $data = \App\Models\Teacher::where('name', 'LIKE', '%' . $searchTerm . '%')
+            ->get(['id', 'name'])
             ->toArray();
 
         return response()->json($data);  // Kembalikan sebagai JSON

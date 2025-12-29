@@ -1,20 +1,15 @@
-/* 
-Primary (Navbar/Sidebar): #166534 (Green Dark)
-Secondary (Button): #0F766E (Teal)
-Accent (Notif/Tag): #84CC16 (Lime)
-Background: #F7FEE7 (Soft Light)
-Text: #052E16 (Deep Green) 
-*/
+/* ========== BODY ========== */
 body {
-    background-color: #f5f3f0 !important;
+    background-color: #f9fafb !important; /* bg-secondary */
 }
 
+/* ========== SIDEBAR BUTTON ========== */
 .sidebar-item > button {
     width: 100% !important;
     background-color: transparent !important;
     border: none !important;
     cursor: pointer !important;
-    text-align: left !important
+    text-align: left !important;
     /* display: block !important;
     padding: .7rem 1rem !important;
     font-size: 1rem !important;
@@ -23,34 +18,263 @@ body {
     border-radius: .5rem !important;
     transition: all .5s !important;
     text-decoration: none !important;
-    color: #25396f !important; */
+    color: #1f2937 !important; */ /* text-primary */
 }
 
-
-.sidebar-item > button:hover{
-    background-color:#0F766E !important
+.sidebar-item > button:hover {
+    background-color: #1e40af !important; /* primary-dark - Hover state */
 }
 
-.sidebar-wrapper .menu .sidebar-item.active>.sidebar-link {
-    background-color: #166534 !important;
+/* ========== SIDEBAR ACTIVE STATE ========== */
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link {
+    background-color: #1e3a8a !important; /* primary - Navy Blue */
 }
 
-
-.sidebar-wrapper .menu .sidebar-item.active>.sidebar-link span{
-    color: #fff !important;
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span {
+    color: #ffffff !important; /* text-white */
 }
 
-.sidebar-wrapper .menu .sidebar-item.active>.sidebar-link svg, .sidebar-wrapper .menu .sidebar-item.active>.sidebar-link i {
-    fill: #fff !important;
-    color: #fff !important;
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link svg, 
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link i {
+    fill: #ffffff !important; /* Icon white */
+    color: #ffffff !important;
 }
 
+/* ========== PAGINATION ========== */
 .pagination.pagination-primary .page-item.active .page-link {
-    background-color: #166534 !important;
-    border-color: #166534 !important;
-    box-shadow: 0 2px 5px rgba(67, 94, 190, .3);
+    background-color: #1e3a8a !important; /* primary - Navy Blue */
+    border-color: #1e3a8a !important;
+    box-shadow: 0 2px 5px rgba(30, 58, 138, 0.3) !important; /* shadow dengan warna navy */
 }
 
 .page-item.active .page-link {
-    color: #000000 !important;
+    color: #ffffff !important; /* text-white untuk kontras lebih baik */
+}
+
+/* ========== ADDITIONAL SIDEBAR STYLES ========== */
+.sidebar-wrapper {
+    background-color: #ffffff !important; /* bg-primary */
+    border-right: 1px solid #e5e7eb !important; /* border-light */
+}
+
+.sidebar-wrapper .menu .sidebar-link {
+    color: #1f2937 !important; /* text-primary */
+    transition: all 0.3s ease !important;
+}
+
+.sidebar-wrapper .menu .sidebar-link:hover {
+    background-color: #eff6ff !important; /* table-header-bg - Light blue background */
+    color: #1e3a8a !important; /* primary */
+}
+
+.sidebar-wrapper .menu .sidebar-link svg,
+.sidebar-wrapper .menu .sidebar-link i {
+    color: #6b7280 !important; /* text-secondary */
+    transition: all 0.3s ease !important;
+}
+
+.sidebar-wrapper .menu .sidebar-link:hover svg,
+.sidebar-wrapper .menu .sidebar-link:hover i {
+    color: #1e3a8a !important; /* primary */
+}
+
+/* ========== PAGINATION HOVER & DISABLED ========== */
+.pagination .page-link {
+    color: #1e3a8a !important; /* primary */
+    border-color: #e5e7eb !important; /* border-light */
+}
+
+.pagination .page-link:hover {
+    background-color: #eff6ff !important; /* Light blue */
+    border-color: #3b82f6 !important; /* primary-light */
+    color: #1e40af !important; /* primary-dark */
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #9ca3af !important; /* text-muted */
+    background-color: #f3f4f6 !important; /* bg-tertiary */
+    border-color: #e5e7eb !important; /* border-light */
+}
+
+/* ========== CARDS ========== */
+.card {
+    border: 1px solid #e5e7eb !important; /* card-border */
+    box-shadow: 0 1px 3px 0 rgba(30, 58, 138, 0.1) !important; /* card-shadow */
+}
+
+.card:hover {
+    box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.1) !important; /* card-hover-shadow */
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    background-color: #1e3a8a !important; /* btn-primary-bg */
+    border-color: #1e3a8a !important;
+    color: #ffffff !important; /* btn-primary-text */
+}
+
+.btn-primary:hover {
+    background-color: #1e40af !important; /* btn-primary-hover */
+    border-color: #1e40af !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:active,
+.btn-primary:focus {
+    background-color: #1d4ed8 !important; /* btn-primary-active */
+    border-color: #1d4ed8 !important;
+}
+
+.btn-secondary {
+    background-color: #0891b2 !important; /* btn-secondary-bg */
+    border-color: #0891b2 !important;
+    color: #ffffff !important; /* btn-secondary-text */
+}
+
+.btn-secondary:hover {
+    background-color: #0e7490 !important; /* btn-secondary-hover */
+    border-color: #0e7490 !important;
+}
+
+.btn-outline-primary {
+    color: #1e3a8a !important; /* btn-outline-text */
+    border-color: #1e3a8a !important; /* btn-outline-border */
+    background-color: transparent !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: #1e3a8a !important; /* btn-outline-hover-bg */
+    border-color: #1e3a8a !important;
+    color: #ffffff !important; /* btn-outline-hover-text */
+}
+
+/* ========== TABLE ========== */
+.table thead th {
+    background-color: #eff6ff !important; /* table-header-bg */
+    color: #1e3a8a !important; /* table-header-text */
+    border-color: #dbeafe !important; /* table-border */
+}
+
+.table tbody tr:hover {
+    background-color: #f0f9ff !important; /* table-row-hover */
+}
+
+.table-bordered {
+    border-color: #dbeafe !important; /* table-border */
+}
+
+/* ========== NAVBAR/HEADER ========== */
+.navbar-primary {
+    background-color: #1e3a8a !important; /* primary */
+    color: #ffffff !important;
+}
+
+/* ========== BADGES ========== */
+.badge-primary {
+    background-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+.badge-secondary {
+    background-color: #0891b2 !important;
+    color: #ffffff !important;
+}
+
+.badge-success {
+    background-color: #10b981 !important;
+    color: #ffffff !important;
+}
+
+.badge-warning {
+    background-color: #f59e0b !important;
+    color: #ffffff !important;
+}
+
+.badge-danger {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+.badge-info {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+/* ========== ALERTS ========== */
+.alert-primary {
+    background-color: #eff6ff !important;
+    border-color: #3b82f6 !important;
+    color: #1e3a8a !important;
+}
+
+.alert-success {
+    background-color: #d1fae5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+}
+
+.alert-warning {
+    background-color: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+}
+
+.alert-danger {
+    background-color: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
+
+/* ========== FORM CONTROLS ========== */
+.form-control:focus {
+    border-color: #3b82f6 !important; /* primary-light */
+    box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25) !important;
+}
+
+.form-select:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25) !important;
+}
+
+.form-check-input:checked {
+    background-color: #1e3a8a !important;
+    border-color: #1e3a8a !important;
+}
+
+/* ========== LINKS ========== */
+a {
+    color: #1e3a8a !important; /* primary */
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #1e40af !important; /* primary-dark */
+}
+
+/* ========== BREADCRUMB ========== */
+.breadcrumb-item.active {
+    color: #1e3a8a !important;
+}
+
+.breadcrumb-item a {
+    color: #6b7280 !important; /* text-secondary */
+}
+
+.breadcrumb-item a:hover {
+    color: #1e3a8a !important;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-bar {
+    background-color: #1e3a8a !important;
+}
+
+/* ========== MODAL ========== */
+.modal-header {
+    background-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1) !important;
 }

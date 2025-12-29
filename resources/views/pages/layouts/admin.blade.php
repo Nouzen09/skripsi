@@ -30,7 +30,7 @@
                         <div class="logo">
                             <img src="/images/logo.png" alt="Logo" srcset="" style="height: 80px;">
                         </div>
-                        <span class="fs-5">Sistem Persuratan Desa</span>
+                        <span class="fs-5">Sistem Informasi Data Guru</span>
                         <div class="sidebar-toggler  x">
                             <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
                         </div>
@@ -47,56 +47,37 @@
                             </a>
                         </li>
                         <li
-                            class="sidebar-item has-sub {{ request()->is('admin/letter-type*') || request()->is('admin/classification*') ? 'active' : '' }}">
+                            class="sidebar-item has-sub {{ request()->is('admin/teacher*') ? 'active' : '' }}">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi bi-database-fill"></i>
-                                <span>Data Master</span>
+                                <i class="bi bi-people-fill"></i>
+                                <span>Data Guru</span>
                             </a>
                             <ul class="submenu">
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.letter-type.index') }}" class="submenu-link">Jenis Surat</a>
+                                    <a href="{{ route('admin.teacher.index') }}" class="submenu-link">Semua Data</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.classification.index') }}" class="submenu-link">Klasifikasi Surat</a>
+                                    <a href="{{ route('admin.teacher.create') }}" class="submenu-link">Tambah Data</a>
                                 </li>
                             </ul>
                         </li>
                         <li
-                            class="sidebar-item has-sub {{ request()->is('admin/incoming-letter*') ? 'active' : '' }}">
+                            class="sidebar-item has-sub {{ request()->is('admin/*-history*') ? 'active' : '' }}">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi bi-inbox-fill"></i>
-                                <span>Surat Masuk</span>
+                                <i class="bi bi-journal-text"></i>
+                                <span>Riwayat Guru</span>
                             </a>
-                            <ul class="submenu ">
+                            <ul class="submenu">
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.incoming-letter.index') }}" class="submenu-link">Data Surat Masuk</a>
+                                    <a href="{{ route('admin.education-history.index') }}" class="submenu-link">Riwayat Pendidikan</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.incoming-letter.create') }}" class="submenu-link">Tambah Surat Masuk</a>
+                                    <a href="{{ route('admin.job-history.index') }}" class="submenu-link">Riwayat Jabatan</a>
+                                </li>
+                                <li class="submenu-item">
+                                    <a href="{{ route('admin.teaching-history.index') }}" class="submenu-link">Riwayat Mengajar</a>
                                 </li>
                             </ul>
-                        </li>
-                        <li
-                            class="sidebar-item has-sub {{ request()->is('admin/outgoing-letter*') ? 'active' : '' }}">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-send-fill"></i>
-                                <span>Surat Keluar</span>
-                            </a>
-                            <ul class="submenu ">
-                                <li class="submenu-item">
-                                    <a href="{{ route('admin.outgoing-letter.index') }}" class="submenu-link">Data Surat Keluar</a>
-                                </li>
-                                <li class="submenu-item">
-                                    <a href="{{ route('admin.outgoing-letter.create') }}" class="submenu-link">Tambah Surat Keluar</a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li
-                            class="sidebar-item {{ request()->is('admin/letters*') ? 'active' : '' }}">
-                            <a href="{{ route('admin.letters.index') }}" class='sidebar-link'>
-                                <i class="bi bi-archive-fill"></i>
-                                <span>Arsip Surat</span>
-                            </a>
                         </li>
                         <li class="sidebar-title">
                             <hr>

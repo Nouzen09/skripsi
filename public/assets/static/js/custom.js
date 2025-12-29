@@ -378,3 +378,20 @@ function closeAlert() {
 
 // Automatically call closeAlert function after 3000 milliseconds (3 seconds)
 setTimeout(closeAlert, 3000);
+
+function changeStatusAjax(url, table) {
+    $.ajax({
+        url: url,
+        method: 'PUT',
+        success: function(response) {
+            table.ajax.reload();
+        },
+        error: function(xhr) {
+            Swal.fire('Gagal', xhr.responseJSON?.message || 'Terjadi kesalahan.', 'error');
+        }
+    }).always(function() {
+        $.ajaxSetup({
+            headers: {}
+        });
+    });
+}
