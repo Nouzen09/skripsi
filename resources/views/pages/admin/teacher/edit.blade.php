@@ -102,7 +102,7 @@
                             <option value="" selected disabled>-- Pilih Mata Pelajaran --</option>
                            @foreach(\App\Enums\Subject::cases() as $subject)
                                 <option value="{{ $subject->value }}"
-                                        @selected(old('subject', $teacher->subject?->value) === $subject->value)>
+                                        @selected(old('subject', $teacher->subject) === $subject->value)>
                                     {{ $subject->label() }}
                                 </option>
                             @endforeach
