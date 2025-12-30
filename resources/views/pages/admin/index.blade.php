@@ -34,7 +34,7 @@
                                 <h2 class="mb-0 fw-bold">{{ $dataTotal['teachers'] }}</h2>
                             </div>
                             <div class="avatar bg-primary text-white rounded-3 p-3">
-                                <i class="bi bi-people-fill" style="font-size: 2rem;"></i>
+                                <i class="bi bi-people-fill d-flex align-items-center justify-content-center" style="font-size: 2rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                                 <h2 class="mb-0 fw-bold text-success">{{ $dataTotal['activeTeachers'] }}</h2>
                             </div>
                             <div class="avatar bg-success text-white rounded-3 p-3">
-                                <i class="bi bi-person-check-fill" style="font-size: 2rem;"></i>
+                                <i class="bi bi-person-check-fill d-flex align-items-center justify-content-center" style="font-size: 2rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -66,7 +66,7 @@
                                 <h2 class="mb-0 fw-bold text-danger">{{ $dataTotal['inactiveTeachers'] }}</h2>
                             </div>
                             <div class="avatar bg-danger text-white rounded-3 p-3">
-                                <i class="bi bi-person-x-fill" style="font-size: 2rem;"></i>
+                                <i class="bi bi-person-x-fill d-flex align-items-center justify-content-center" style="font-size: 2rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -82,7 +82,7 @@
                                 <h2 class="mb-0 fw-bold text-info">{{ $dataTotal['documents'] }}</h2>
                             </div>
                             <div class="avatar bg-info text-white rounded-3 p-3">
-                                <i class="bi bi-file-earmark-text-fill" style="font-size: 2rem;"></i>
+                                <i class="bi bi-file-earmark-text-fill d-flex align-items-center justify-content-center" style="font-size: 2rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -100,7 +100,7 @@
                                 <h3 class="mb-0 fw-bold">{{ $dataTotal['educationHistories'] }}</h3>
                             </div>
                             <div class="avatar bg-warning text-white rounded-3 p-3">
-                                <i class="bi bi-mortarboard-fill" style="font-size: 1.5rem;"></i>
+                                <i class="bi bi-mortarboard-fill d-flex align-items-center justify-content-center" style="font-size: 1.5rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -116,7 +116,7 @@
                                 <h3 class="mb-0 fw-bold">{{ $dataTotal['jobHistories'] }}</h3>
                             </div>
                             <div class="avatar bg-secondary text-white rounded-3 p-3">
-                                <i class="bi bi-briefcase-fill" style="font-size: 1.5rem;"></i>
+                                <i class="bi bi-briefcase-fill d-flex align-items-center justify-content-center" style="font-size: 1.5rem;"></i>
                             </div>
                         </div>
                     </div>
@@ -132,7 +132,7 @@
                                 <h3 class="mb-0 fw-bold">{{ $dataTotal['teachingHistories'] }}</h3>
                             </div>
                             <div class="avatar bg-dark text-white rounded-3 p-3">
-                                <i class="bi bi-book-fill" style="font-size: 1.5rem;"></i>
+                                <i class="bi bi-book-fill d-flex align-items-center justify-content-center" style="font-size: 1.5rem;"></i>
                             </div>
                         </div>
                     </div>
