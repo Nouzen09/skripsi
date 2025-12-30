@@ -58,13 +58,6 @@ Route::put('/pengaturan-akun', [AuthController::class, 'update'])->name('pengatu
 Route::get('/search-guru', [AjaxLoadController::class, 'getGuru'])->name('search.guru');
 Route::get('/search-siswa', [AjaxLoadController::class, 'getSiswa'])->name('search.siswa');
 Route::get('/search-jadwal-pembelajaran', [AjaxLoadController::class, 'getJadwalPembelajaran'])->name('search.jadwal.pembelajaran');
-// Route::get('/tests-import', [GuruDashboardController::class, 'import']);
-Route::get('admin/siswa/cetak', [LaporanController::class, 'cetakSiswa'])->name('admin.siswa.cetak');
-Route::get('admin/nilai/cetak/{semester}', [LaporanController::class, 'cetakNilai'])->name('admin.nilai.cetak');
-// Route::get('siswa/nilai/cetak/{semester}', [SiswaLaporanController::class, 'cetakNilai'])->name('siswa.nilai.cetak');
-// Route::get('/file/{file}/meta', [FileController::class, 'meta']);
-// Route::get('/file/{file}/review', [FileController::class, 'review']);
-// Route::get('/file/{file}/download', [FileController::class, 'download']);
 
 Route::middleware(['auth', 'role:1'])->name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -74,7 +67,6 @@ Route::middleware(['auth', 'role:1'])->name('admin.')->prefix('admin')->group(fu
     Route::post('/teacher/{teacher}/document/upload', [TeacherController::class, 'upload'])->name('teacher.document.store');
     Route::delete('/teacher/{teacher}/document/{file}', [TeacherController::class, 'destroyDocument'])->name('teacher.document.destroy');
     Route::put('/teacher/{teacher}/status', [TeacherController::class, 'status'])->name('teacher.status');
-    // Route::resource('/education-history', EducationHistoryController::class);
     Route::get('/education-history', [EducationHistoryController::class, 'index'])->name('education-history.index');
     Route::get('/education-history/{teacher}', [EducationHistoryController::class, 'show'])->name('education-history.show');
     Route::post('/education-history', [EducationHistoryController::class, 'store'])->name('education-history.store');
@@ -94,19 +86,4 @@ Route::middleware(['auth', 'role:1'])->name('admin.')->prefix('admin')->group(fu
     Route::get('/report', [ReportController::class, 'index'])->name('report.index');
     Route::get('/report/{teacher}', [ReportController::class, 'show'])->name('report.show');
     Route::get('/report/{teacher}/download', [ReportController::class, 'download'])->name('report.download');
-
-    // Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
-    // Route::get('/letters/export-pdf', [LetterController::class, 'exportPdf'])->name('letters.export-pdf');
-    // Route::resource('/letter-type', LetterTypeController::class);
-    // Route::resource('/classification', ClassificationController::class);
-    // Route::resource('/incoming-letter', IncomingLetterController::class);
-    // Route::get('/incoming-letter/upload-file/{incoming_letter}', [IncomingLetterController::class, 'uploadFile'])->name('incoming-letter.upload-file');
-    // Route::post('/incoming-letter/{incoming_letter}/store', [IncomingLetterController::class, 'storeFile'])->name('incoming-letter.store-file');
-    // Route::resource('/outgoing-letter', OutgoingLetterController::class);
-    // Route::get('/outgoing-letter/upload-file/{outgoing_letter}', [OutgoingLetterController::class, 'uploadFile'])->name('outgoing-letter.upload-file');
-    // Route::post('/outgoing-letter/{outgoing_letter}/store', [OutgoingLetterController::class, 'storeFile'])->name('outgoing-letter.store-file');
-    // // untuk akun guru dan siswa
-    // Route::get('/edit-akun/{id}', [AkunController::class, 'edit'])->name('akun.edit');
-    // Route::put('/ubah-akun/{id}', [AkunController::class, 'updateAkun'])->name('akun.update');
-    // Route::put('/ubah-password/{id}', [AkunController::class, 'updatePassword'])->name('password.update');
 });
