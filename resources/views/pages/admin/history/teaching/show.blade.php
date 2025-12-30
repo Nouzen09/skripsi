@@ -73,7 +73,7 @@
 
                                 <p class="card-text">
                                     <i class="bi bi-calendar-event"></i> 
-                                    <strong>Masa Kerja:</strong> {{ $teaching->start_year }} - {{ $teaching->end_year }}
+                                    <strong>Masa Mengajar:</strong> {{ $teaching->start_year }} - {{ $teaching->end_year }}
                                 </p>
 
                                 <div class="mt-3 text-muted small">

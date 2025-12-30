@@ -36,7 +36,7 @@
                                 <label for="username" class="form-label fw-semibold small">Username</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-white border-end-0">
-                                        <i class="bi bi-person text-muted"></i>
+                                        <i class="bi bi-person text-muted d-flex"></i>
                                     </span>
                                     <input type="text"
                                         name="username"
@@ -53,7 +53,7 @@
                                 <label for="password" class="form-label fw-semibold small">Password</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-white border-end-0">
-                                        <i class="bi bi-shield-lock text-muted"></i>
+                                        <i class="bi bi-shield-lock text-muted d-flex"></i>
                                     </span>
                                     <input type="password"
                                         name="password"
@@ -86,7 +86,7 @@
             <div class="h-100 w-100 position-relative overflow-hidden">
                 <!-- Background Image -->
                 <div class="position-absolute top-0 start-0 w-100 h-100" 
-                     style="background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200'); 
+                     style="background-image: url('/images/login_background.png'); 
                             background-size: cover; 
                             background-position: center;">
                 </div>

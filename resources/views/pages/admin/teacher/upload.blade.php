@@ -3,16 +3,6 @@
 @section('description', 'Unggah dokumen terkait guru di sini.')
 @section('content')
 <section class="section">
-    @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
     <div class="card shadow-sm border-0">
         <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
             <h5 class="card-title mb-0 fw-bold text-navy">
@@ -26,7 +16,7 @@
             <!-- Info Guru -->
             <div class="alert alert-info border-0 mb-4">
                 <div class="d-flex align-items-center">
-                    <i class="bi bi-info-circle-fill me-3 fs-4"></i>
+                    <i class="bi bi-info-circle-fill me-3 fs-4 d-flex"></i>
                     <div>
                         <h6 class="mb-1 fw-bold">Informasi Guru</h6>
                         <p class="mb-0 small">

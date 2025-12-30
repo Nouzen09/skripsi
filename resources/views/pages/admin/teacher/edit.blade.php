@@ -25,7 +25,7 @@
                         <label for="nip" class="form-label fw-semibold">
                             NIP <span class="text-danger">*</span>
                         </label>
-                        <input type="text" 
+                        <input type="number" 
                                class="form-control @error('nip') is-invalid @enderror" 
                                id="nip" 
                                name="nip" 
@@ -49,6 +49,7 @@
                                name="name" 
                                value="{{ old('name', $teacher->name) }}"
                                placeholder="Masukkan nama lengkap"
+                                oninput="capitalizeWords(this)"
                                required>
                         @error('name')
                             <div class="invalid-feedback">{{ $message }}</div>

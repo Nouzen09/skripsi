@@ -32,9 +32,20 @@ class TeacherController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Teacher::query()->select('*');
+            $data = Teacher::orderBy('created_at', 'desc');
             return DataTables::of($data)
                 ->addIndexColumn()
+                ->addColumn('status', function($row){
+                    $isChecked = $row->is_active ? 'checked' : '';
+                    $status = '
+                        <div class="form-check form-switch">
+                            <input class="form-check-input status-change" type="checkbox" data-status="'.$row->status_label_short.'" data-id="'.$row->id.'" '.$isChecked.'>
+                        <label class="form-check-label" for="is_status'.$row->id.'">'. $row->status_label_short .'</label>
+                        </div>
+                    ';
+
+                    return $status;
+                })
                 ->addColumn('action', function($row){
                     $action = '
                     <a href="'.route('admin.teacher.show', $row->id).'" class="btn btn-sm btn-primary">
@@ -54,12 +65,12 @@ class TeacherController extends Controller
                     </a>
                     ';
                     return '
-                        <div class="btn-group gap-2" role="group" aria-label="Actions">
+                        <div class="d-flex gap-2">
                             '.$action.'
                         </div>
                     ';
                 })
-                ->rawColumns(['action'])
+                ->rawColumns(['action', 'status'])
                 ->make(true);
         }
         return view('pages.admin.teacher.index');
@@ -119,6 +130,23 @@ class TeacherController extends Controller
         return response()->json(['success' => 'Berhasil menghapus data guru.']);
     }
 
+    public function status(Teacher $teacher)
+    {
+        try {
+            $teacher->is_active = !$teacher->is_active;
+            $teacher->save();
+            return response()->json([
+                'success' => true,
+                'message' => 'Data berhasil dihapus!'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function formUpload(Teacher $teacher)
     {
         return view('pages.admin.teacher.upload', compact('teacher'));
@@ -157,17 +185,28 @@ class TeacherController extends Controller
     }
 
     public function destroyDocument(Teacher $teacher, File $file)
-    {
-        if ($file->teacher_id !== $teacher->id) {
-            return redirect()->back()->with('error', 'Dokumen tidak ditemukan untuk guru ini.');
+    {   
+        try {
+            if($file->teacher_id !== $teacher->id) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Dokumen tidak ditemukan untuk guru ini.'
+                ], 404);
+            }
+            if (Storage::disk('public')->exists($file->filepath)) {
+                Storage::disk('public')->delete($file->filepath);
+            }
+
+            $file->delete();
+            return response()->json([
+                'success' => true,
+                'message' => 'Data berhasil dihapus!'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Terjadi kesalahan: ' . $e->getMessage()
+            ], 500);
         }
-
-        if (Storage::disk('public')->exists($file->filepath)) {
-            Storage::disk('public')->delete($file->filepath);
-        }
-
-        $file->delete();
-
-        return redirect()->route('admin.teacher.show', $teacher->id)->with('success', 'Berhasil menghapus dokumen.');
     }
 }

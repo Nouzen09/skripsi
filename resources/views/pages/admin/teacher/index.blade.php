@@ -67,10 +67,8 @@
                 searchable: true
             },
             {
-                data: 'is_active',
-                name: 'is_active',
-                orderable: true,
-                searchable: true
+                data: 'status',
+                name: 'status',
             },
             {
                 data: 'action',
@@ -91,10 +89,9 @@
 
         $(document).on('change', '.status-change', function() {
             var id = $(this).data('id');
-            var status = $(this).data('status');
             var route = "{{ route('admin.teacher.status', ':id') }}";
             route = route.replace(':id', id);
-            updateStatusAjax(route, table, status);
+            changeStatusAjax(route, table);
         });
     })
 </script>

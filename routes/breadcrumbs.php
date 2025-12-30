@@ -67,5 +67,23 @@ Breadcrumbs::for('admin.teaching-history.show', function (BreadcrumbTrail $trail
     $trail->push('Detail', route('admin.teaching-history.show', $teacherId));
 });
 
+Breadcrumbs::for('admin.report.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.dashboard');
+    $trail->push('Laporan', route('admin.report.index'));
+});
+
+Breadcrumbs::for('admin.report.show', function (BreadcrumbTrail $trail, $reportId) {
+    $trail->parent('admin.report.index');
+    $trail->push('Laporan', route('admin.report.show', $reportId));
+});
+
+Breadcrumbs::for('admin.user.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('admin.dashboard');
+    $trail->push('User', route('admin.user.index'));
+});
+
+
+
+
 
 // end siswa

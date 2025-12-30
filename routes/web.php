@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LetterController;
 use App\Http\Controllers\Admin\LetterTypeController;
 use App\Http\Controllers\Admin\OutgoingLetterController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SubjectHistoryController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\TeachingHistoryController;
@@ -37,6 +38,19 @@ Route::fallback(function () {
 });
 
 Route::get('/', [AuthController::class, 'showLoginForm'])->name('home');
+Route::get('/cek-report', function () {
+    return view('pages.admin.report.show');
+})->name('cek.report');
+
+Route::get('/pdf', function () {
+    return view('pages.admin.report.pdf');
+})->name('cek.pdf');
+
+Route::get('/pdf-2', function () {
+    $teacher = App\Models\Teacher::first();
+    return view('pages.admin.report.pdf-2', compact('teacher'));
+})->name('cek.pdf-2');
+
 Route::post('/', [AuthController::class, 'login'])->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/pengaturan-akun', [AuthController::class, 'edit'])->name('pengaturan-akun.edit');
@@ -59,7 +73,7 @@ Route::middleware(['auth', 'role:1'])->name('admin.')->prefix('admin')->group(fu
     Route::get('/teacher/{teacher}/document/upload', [TeacherController::class, 'formUpload'])->name('teacher.document.upload');
     Route::post('/teacher/{teacher}/document/upload', [TeacherController::class, 'upload'])->name('teacher.document.store');
     Route::delete('/teacher/{teacher}/document/{file}', [TeacherController::class, 'destroyDocument'])->name('teacher.document.destroy');
-    Route::post('/teacher/{teacher}/status', [TeacherController::class, 'status'])->name('teacher.status');
+    Route::put('/teacher/{teacher}/status', [TeacherController::class, 'status'])->name('teacher.status');
     // Route::resource('/education-history', EducationHistoryController::class);
     Route::get('/education-history', [EducationHistoryController::class, 'index'])->name('education-history.index');
     Route::get('/education-history/{teacher}', [EducationHistoryController::class, 'show'])->name('education-history.show');
@@ -76,6 +90,10 @@ Route::middleware(['auth', 'role:1'])->name('admin.')->prefix('admin')->group(fu
     Route::post('/teaching-history', [TeachingHistoryController::class, 'store'])->name('teaching-history.store');
     Route::put('/teaching-history/{teaching_history}', [TeachingHistoryController::class, 'update'])->name('teaching-history.update');
     Route::delete('/teaching-history/{teaching_history}', [TeachingHistoryController::class, 'destroy'])->name('teaching-history.destroy');
+
+    Route::get('/report', [ReportController::class, 'index'])->name('report.index');
+    Route::get('/report/{teacher}', [ReportController::class, 'show'])->name('report.show');
+    Route::get('/report/{teacher}/download', [ReportController::class, 'download'])->name('report.download');
 
     // Route::get('/letters', [LetterController::class, 'index'])->name('letters.index');
     // Route::get('/letters/export-pdf', [LetterController::class, 'exportPdf'])->name('letters.export-pdf');

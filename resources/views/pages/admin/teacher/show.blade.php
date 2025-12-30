@@ -206,16 +206,9 @@
                                            class="btn btn-sm btn-outline-success flex-fill">
                                             <i class="bi bi-download"></i>
                                         </a>
-                                       <form action="{{ route('admin.teacher.document.destroy', ['teacher' => $teacher->id, 'file' => $document->id]) }}"
-                                              method="POST" 
-                                              class="flex-fill"
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus dokumen ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
+                                        <button type="button" class="btn btn-sm btn-outline-danger flex-fill delete-file" data-teacher="{{ $teacher->id }}" data-id="{{ $document->id }}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -272,6 +265,14 @@
                 }
             });
         });
+    });
+
+    $(document).on('click', '.delete-file', function() {
+        var id = $(this).data('id');
+        var teacherId = $(this).data('teacher');
+        var route = "{{ route('admin.teacher.document.destroy', [':teacher', ':id']) }}";
+        route = route.replace(':teacher', teacherId).replace(':id', id);
+        deleteDataAjaxV2(route);
     });
 </script>
 @endpush

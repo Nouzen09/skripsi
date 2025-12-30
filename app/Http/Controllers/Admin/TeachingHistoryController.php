@@ -19,7 +19,7 @@ class TeachingHistoryController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Teacher::query()->active()->select('*');
+            $data = Teacher::with('teachingHistories')->orderBy('created_at', 'desc');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('history', function($row){

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class JobHistoryRequest extends FormRequest
 {
@@ -22,7 +23,7 @@ class JobHistoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'teacher_id' => ['required', 'uuid', 'exists:teachers,id'],
+            'teacher_id' => [Rule::requiredIf($this->isMethod('post')), 'exists:teachers,id'],
             'company_name' => ['required', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'start_year' => ['required', 'digits:4', 'integer', 'min:1900', 'max:' . date('Y')],
@@ -35,7 +36,6 @@ class JobHistoryRequest extends FormRequest
     {
         return [
             'teacher_id.required' => 'ID guru wajib diisi.',
-            'teacher_id.uuid' => 'ID guru tidak valid.',
             'teacher_id.exists' => 'Guru tidak ditemukan.',
             'company_name.required' => 'Nama perusahaan wajib diisi.',
             'company_name.string' => 'Nama perusahaan harus berupa teks.',

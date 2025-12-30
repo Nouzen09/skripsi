@@ -18,10 +18,12 @@ use PhpParser\ErrorHandler\Collecting;
 class FileService
 {
     public function upload($documentData, Teacher $teacher): File
-    {
+    {   
         $extension = $documentData['file']->getClientOriginalExtension();
         $timestamp = now()->format('YmdHis');
-        $fileName = Str::uuid() . '-' . $timestamp . '.' . $extension;
+        $teacherName = Str::slug($teacher->name);
+        $type = $documentData['type'];
+        $fileName = $teacherName . '-' . $type . '-' . $timestamp . '.' . $extension;
 
         Storage::disk('public')->put('teacher_documents/' . $fileName, file_get_contents($documentData['file']->getRealPath()));
         

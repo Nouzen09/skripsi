@@ -50,13 +50,13 @@ class User extends Authenticatable
         return $this->belongsTo(RefRole::class);
     }
 
-    public function siswa()
-    {
-        return $this->hasOne(Siswa::class); // Setiap user memiliki satu siswa
-    }
+    // public function siswa()
+    // {
+    //     return $this->hasOne(Siswa::class); // Setiap user memiliki satu siswa
+    // }
     
-    public function guru()
-    {
-        return $this->hasOne(Guru::class); // Setiap user memiliki satu guru
-    }
+    // public function guru()
+    // {
+    //     return $this->hasOne(Guru::class); // Setiap user memiliki satu guru
+    // }
 }

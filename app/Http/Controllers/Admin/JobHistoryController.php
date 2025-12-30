@@ -17,7 +17,7 @@ class JobHistoryController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Teacher::query()->active()->select('*');
+            $data = Teacher::with('jobHistories')->orderBy('created_at', 'desc');
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('history', function($row){

@@ -24,7 +24,7 @@ class EducationHistoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'teacher_id' => ['required', 'exists:teachers,id'],
+            'teacher_id' => [Rule::requiredIf($this->isMethod('post')), 'exists:teachers,id'],
             'education' => ['required', Rule::enum(Education::class)],
             'institution_name' => ['required','string'],
             'degree_obtained' => ['nullable','string'],

@@ -72,12 +72,19 @@
                                     <a href="{{ route('admin.education-history.index') }}" class="submenu-link">Riwayat Pendidikan</a>
                                 </li>
                                 <li class="submenu-item">
-                                    <a href="{{ route('admin.job-history.index') }}" class="submenu-link">Riwayat Jabatan</a>
+                                    <a href="{{ route('admin.job-history.index') }}" class="submenu-link">Riwayat Pekerjaan</a>
                                 </li>
                                 <li class="submenu-item">
                                     <a href="{{ route('admin.teaching-history.index') }}" class="submenu-link">Riwayat Mengajar</a>
                                 </li>
                             </ul>
+                        </li>
+                        <li
+                            class="sidebar-item {{ request()->is('admin/report*') ? 'active' : '' }}">
+                            <a href="{{ route('admin.report.index') }}" class='sidebar-link'>
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span>Laporan Data Guru</span>
+                            </a>
                         </li>
                         <li class="sidebar-title">
                             <hr>

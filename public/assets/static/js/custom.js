@@ -207,6 +207,42 @@ function deleteDataAjax(url, table) {
     });
 }
 
+function deleteDataAjaxV2(url) {
+    Swal.fire({
+        title: 'Apakah anda yakin?',
+        text: "Data yang dihapus tidak dapat dikembalikan!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya, hapus!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+            $.ajax({
+                url: url,
+                method: 'DELETE',
+                success: function(response) {
+                    location.reload();
+                },
+                error: function(xhr) {
+                    Swal.fire('Gagal', xhr.responseJSON?.message || 'Terjadi kesalahan.', 'error');
+                }
+            }).always(function() {
+                $.ajaxSetup({
+                    headers: {}
+                });
+            });
+        }
+    }).catch(function(e) {
+        e.preventDefault();
+    });
+}
+
 function logoutUser() {
     Swal.fire({
         title: 'Apakah anda yakin?',
@@ -380,6 +416,11 @@ function closeAlert() {
 setTimeout(closeAlert, 3000);
 
 function changeStatusAjax(url, table) {
+     $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
     $.ajax({
         url: url,
         method: 'PUT',

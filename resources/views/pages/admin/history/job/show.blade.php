@@ -110,7 +110,7 @@
                                                 <label for="edit_company_name{{ $job->id }}" class="form-label">Nama Perusahaan <span class="text-danger">*</span></label>
                                                 <input type="text" class="form-control @error('company_name') is-invalid @enderror" 
                                                     id="edit_company_name{{ $job->id }}" name="company_name" 
-                                                    value="{{ old('company_name', $job->company_name) }}" placeholder="Masukkan nama perusahaan" required>
+                                                    value="{{ old('company_name', $job->company_name) }}" placeholder="Masukkan nama perusahaan" oninput="uppercaseWords(this)" required>
                                                 @error('company_name')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
@@ -119,7 +119,7 @@
                                                 <label for="edit_position{{ $job->id }}" class="form-label">Jabatan <span class="text-danger">*</span></label>
                                                 <input type="text" class="form-control @error('position') is-invalid @enderror" 
                                                        id="edit_position{{ $job->id }}" name="position" 
-                                                        value="{{ old('position', $job->position) }}" placeholder="Masukkan jabatan" required>
+                                                        value="{{ old('position', $job->position) }}" placeholder="Masukkan jabatan" oninput="capitalizeWords(this)" required>
                                                 @error('position')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
@@ -201,7 +201,7 @@
                             <label for="company_name" class="form-label">Nama Perusahaan <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('company_name') is-invalid @enderror" 
                                 id="company_name" name="company_name" value="{{ old('company_name') }}" 
-                                placeholder="Contoh: PT. Contoh Perusahaan" required>
+                                placeholder="Contoh: PT. Contoh Perusahaan" oninput="uppercaseWords(this)" required>
                             @error('company_name')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -210,7 +210,7 @@
                              <label for="position" class="form-label">Jabatan <span class="text-danger">*</span></label>
                             <input type="text" class="form-control @error('position') is-invalid @enderror" 
                                 id="position" name="position" value="{{ old('position') }}" 
-                                placeholder="Contoh: Manajer" required>
+                                placeholder="Contoh: Manajer" oninput="capitalizeWords(this)" required>
                             @error('position')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

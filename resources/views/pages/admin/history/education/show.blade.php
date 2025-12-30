@@ -111,7 +111,7 @@
                                             <label for="edit_institution_name{{ $education->id }}" class="form-label">Nama Institusi <span class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('institution_name') is-invalid @enderror" 
                                                    id="edit_institution_name{{ $education->id }}" name="institution_name" 
-                                                   value="{{ old('institution_name', $education->institution_name) }}" required>
+                                                   value="{{ old('institution_name', $education->institution_name) }}" oninput="capitalizeWords(this)" required>
                                             @error('institution_name')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -120,16 +120,13 @@
                                         <div class="row">
                                             <div class="col-md-6 mb-3">
                                                 <label for="edit_education{{ $education->id }}" class="form-label">Jenjang Pendidikan</label>
-                                                <select class="form-select @error('education') is-invalid @enderror" 
-                                                        id="edit_education{{ $education->id }}" name="education">
+                                                <select class="form-select @error('education') is-invalid @enderror" id="education" name="education">
                                                     <option value="">Pilih Jenjang</option>
-                                                    <option value="SD" {{ old('education', $education->education) == 'SD' ? 'selected' : '' }}>SD</option>
-                                                    <option value="SMP" {{ old('education', $education->education) == 'SMP' ? 'selected' : '' }}>SMP</option>
-                                                    <option value="SMA" {{ old('education', $education->education) == 'SMA' ? 'selected' : '' }}>SMA</option>
-                                                    <option value="D3" {{ old('education', $education->education) == 'D3' ? 'selected' : '' }}>D3</option>
-                                                    <option value="S1" {{ old('education', $education->education) == 'S1' ? 'selected' : '' }}>S1</option>
-                                                    <option value="S2" {{ old('education', $education->education) == 'S2' ? 'selected' : '' }}>S2</option>
-                                                    <option value="S3" {{ old('education', $education->education) == 'S3' ? 'selected' : '' }}>S3</option>
+                                                    @foreach(\App\Enums\Education::cases() as $edu)
+                                                    <option value="{{ $edu->value }}" {{ old('education', $education->education) == $edu->value ? 'selected' : '' }}>
+                                                        {{ $edu->label() }}
+                                                    </option>
+                                                @endforeach
                                                 </select>
                                                 @error('education')
                                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -211,7 +208,7 @@
                         <label for="institution_name" class="form-label">Nama Institusi <span class="text-danger">*</span></label>
                         <input type="text" class="form-control @error('institution_name') is-invalid @enderror" 
                                id="institution_name" name="institution_name" value="{{ old('institution_name') }}" 
-                               placeholder="Contoh: Universitas Indonesia" required>
+                               placeholder="Contoh: Universitas Indonesia" oninput="capitalizeWords(this)" required>
                         @error('institution_name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
