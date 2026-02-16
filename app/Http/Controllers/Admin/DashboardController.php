@@ -14,32 +14,7 @@ class DashboardController extends Controller
      */
     public function index()
     {       
-        $dataTotal = [
-            'teachers' => Teacher::count(),
-            'activeTeachers' => Teacher::query()->active()->count(),
-            'inactiveTeachers' => Teacher::query()->inActive()->count(),
-            'documents' => File::count(),
-            'educationHistories' => Teacher::withCount('educationHistories')->get()->sum('education_histories_count'),
-            'jobHistories' => Teacher::withCount('jobHistories')->get()->sum('job_histories_count'),
-            'teachingHistories' => Teacher::withCount('teachingHistories')->get()->sum('teaching_histories_count'),
-        ];
-
-        $recentTeachers = Teacher::latest()->take(5)->get();
-
-        $teachersBySubject = Teacher::select('subject')
-            ->selectRaw('COUNT(*) as total')
-            ->groupBy('subject')
-            ->get();
-
-       $teachersCompleteness = Teacher::withCount([
-            'files',
-            'educationHistories',
-            'jobHistories',
-            'teachingHistories',
-        ])
-        ->latest()
-        ->paginate(5);
-        return view('pages.admin.index', compact('dataTotal', 'recentTeachers', 'teachersBySubject', 'teachersCompleteness'));
+        return view('pages.admin.index');
     }
 
     /**

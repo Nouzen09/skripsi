@@ -11,14 +11,10 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
-            if (Auth::user()->role_id == 1) {
+            if (Auth::user()->role_name === \App\Enums\Role::ADMIN) {
                 return redirect('admin/dashboard');
-            } elseif (Auth::user()->role_id == 2) {
-                return redirect('guru/dashboard');
-            } elseif (Auth::user()->role_id == 3) {
-                return redirect('siswa/dashboard');
-            } elseif (Auth::user()->role_id == 4) {
-                return redirect('kepsek/dashboard');
+            } else{
+                return redirect('student/dashboard');
             }
         }
         return view('pages.auth.index');
@@ -26,21 +22,19 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->only('username', 'password');
+        $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
-            if (Auth::user()->role_id == 1) {
+            if (Auth::user()->role_name === \App\Enums\Role::ADMIN) {
                 return redirect()->intended('admin/dashboard');
-            } elseif (Auth::user()->role_id == 2) {
-                return redirect()->intended('guru/dashboard');
-            } elseif (Auth::user()->role_id == 3) {
-                return redirect()->intended('siswa/dashboard');
+            } else {
+                return redirect()->intended('student/dashboard');
             }
         }
 
         return back()->with('swal', [
             'icon' => 'error',
             'title' => 'Gagal',
-            'text' => 'Username tidak terdaftar atau kata sandi salah.',
+            'text' => 'Email tidak terdaftar atau kata sandi salah.',
         ]);
     }
 

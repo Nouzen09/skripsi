@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Enums\Role;
 use App\Models\Guru;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -17,16 +18,22 @@ class DatabaseSeeder extends Seeder
     {
         \App\Models\User::factory()->create([
             'name' => 'Admin',
-            'username' => 'admin',
+            'email' => 'admin@smkn2-medan.go.id',
             'password' => Hash::make('123'),
-            'role_id' => 1
+            'role_name' => Role::ADMIN,
+        ]);
+
+        \App\Models\User::factory()->create([
+            'name' => 'Student',
+            'email' => 'student@smkn2-medan.go.id',
+            'password' => Hash::make('123'),
+            'role_name' => Role::STUDENT,
         ]);
 
         $this->call([
-            TeacherSeeder::class,
-            TeachingHistorySeeder::class,
-            JobHistorySeeder::class,
-            EducationHistorySeeder::class,
+            CategorySeeder::class,
+            ShelfSeeder::class,
+            BookSeeder::class,
         ]);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Enums\Role;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -21,9 +22,9 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'username',
+        'email',
         'password',
-        'role_id',
+        'role_name',
     ];
 
     /**
@@ -43,20 +44,6 @@ class User extends Authenticatable
      */
     protected $casts = [
         'password' => 'hashed',
+        'role_name' => Role::class,
     ];
-
-    public function role()
-    {
-        return $this->belongsTo(RefRole::class);
-    }
-
-    // public function siswa()
-    // {
-    //     return $this->hasOne(Siswa::class); // Setiap user memiliki satu siswa
-    // }
-    
-    // public function guru()
-    // {
-    //     return $this->hasOne(Guru::class); // Setiap user memiliki satu guru
-    // }
 }
