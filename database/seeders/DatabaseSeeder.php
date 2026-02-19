@@ -16,14 +16,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::factory()->create([
+        $user = \App\Models\User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@smkn2-medan.go.id',
             'password' => Hash::make('123'),
             'role_name' => Role::ADMIN,
         ]);
 
-        \App\Models\User::factory()->create([
+        $student = \App\Models\User::factory()->create([
             'name' => 'Student',
             'email' => 'student@smkn2-medan.go.id',
             'password' => Hash::make('123'),
@@ -35,6 +35,13 @@ class DatabaseSeeder extends Seeder
             ShelfSeeder::class,
             BookSeeder::class,
             LoanSeeder::class,
+        ]);
+
+        \App\Models\Loan::factory()->create([
+            'user_id' => $student->id,
+            'status' => 'loaned',
+            'due_date' => now()->addDays(2),
+            'loaned_date' => now()->subDays(10),
         ]);
     }
 }

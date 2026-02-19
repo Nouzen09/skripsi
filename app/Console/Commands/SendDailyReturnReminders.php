@@ -14,7 +14,7 @@ class SendDailyReturnReminders extends Command
      *
      * @var string
      */
-    protected $signature = 'reminders:send-daily';
+    protected $signature = 'reminders:return';
 
     /**
      * The console command description.
