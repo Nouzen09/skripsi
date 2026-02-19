@@ -46,4 +46,9 @@ class User extends Authenticatable
         'password' => 'hashed',
         'role_name' => Role::class,
     ];
+
+    public function scopeSiswa($query)
+    {
+        return $query->where('role_name', Role::STUDENT);
+    }
 }

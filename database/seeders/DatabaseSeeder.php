@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ShelfSeeder::class,
             BookSeeder::class,
+            LoanSeeder::class,
         ]);
     }
 }

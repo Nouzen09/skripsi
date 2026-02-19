@@ -1,18 +1,20 @@
 <?php
 
 use App\Http\Controllers\Admin\BookController;
-use App\Http\Controllers\Admin\BookShelfController;
-use App\Http\Controllers\Admin\BorrowingController;
+use App\Http\Controllers\Student\BookController as StudentBookController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LoanController;
+use App\Http\Controllers\Student\LoanController as StudentLoanController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\ShelfController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
-
+use App\Http\Controllers\Student\HistoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,10 +53,14 @@ Route::put('/pengaturan-akun', [AuthController::class, 'update'])->name('pengatu
 Route::middleware(['auth', 'role:admin'])->name('admin.')->prefix('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('student', StudentController::class);
+    Route::get('/student/{student}/change-password', [StudentController::class, 'changePassword'])->name('student.change-password');
+    Route::put('/student/{student}/change-password', [StudentController::class, 'updatePassword'])->name('student.update-password');
     Route::resource('book', BookController::class);
-    Route::resource('book-shelf', BookShelfController::class);
+    Route::resource('shelf', ShelfController::class);
     Route::resource('report', ReportController::class);
-    Route::resource('borrowing', BorrowingController::class);
+    Route::resource('loan', LoanController::class);
+    Route::get('/loan/{loan}/return', [LoanController::class, 'createReturn'])->name('loan.return.create');
+    Route::put('/loan/{loan}/return', [LoanController::class, 'return'])->name('loan.return');
     Route::resource('category', CategoryController::class);
     Route::resource('profile', ProfileController::class);
     Route::resource('password', PasswordController::class);
@@ -64,4 +70,12 @@ Route::middleware(['auth', 'role:student'])->name('student.')->prefix('student')
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
     Route::resource('profile', ProfileController::class);
     Route::resource('password', PasswordController::class);
+    Route::resource('book', StudentBookController::class);
+    Route::resource('history', HistoryController::class);
+    Route::get('/loan', [StudentLoanController::class, 'index'])->name('loan.index');
+    Route::get('/loan/{loan}', [StudentLoanController::class, 'show'])->name('loan.show');
+    Route::get('/loan/{book}/create', [StudentLoanController::class, 'create'])->name('loan.create');
+    Route::put('/loan/{loan}/cancel', [StudentLoanController::class, 'cancel'])->name('loan.cancel');
+    Route::post('/loan', [StudentLoanController::class, 'store'])->name('loan.store');
+
 });

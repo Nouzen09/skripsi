@@ -24,8 +24,8 @@
     <script src="/assets/static/js/initTheme.js"></script>
     
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top shadow">
-        <div class="container-fluid">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow">
+        <div class="container-fluid px-4">
             <!-- Brand -->
             <a class="navbar-brand d-flex align-items-center" href="{{ route('student.dashboard') }}">
                 <img src="/images/logo.png" alt="Logo" height="40" class="me-2">
@@ -53,19 +53,19 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->is('student/book*') ? 'active' : '' }}" 
-                           href="#">
+                           href="{{ route('student.book.index') }}">
                             <i class="bi bi-book-fill me-1"></i>Daftar Buku
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('student/my-book*') ? 'active' : '' }}" 
-                           href="#">
+                        <a class="nav-link {{ request()->is('student/loan*') ? 'active' : '' }}" 
+                           href="{{ route('student.loan.index') }}">
                             <i class="bi bi-bookmark-fill me-1"></i>Buku Saya
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('student/borrowing*') ? 'active' : '' }}" 
-                           href="#">
+                        <a class="nav-link {{ request()->is('student/history*') ? 'active' : '' }}" 
+                           href="{{ route('student.history.index') }}">
                             <i class="bi bi-clock-history me-1"></i>Riwayat Peminjaman
                         </a>
                     </li>
@@ -113,7 +113,7 @@
     </nav>
 
     <!-- MAIN CONTENT -->
-    <div class="container" style="margin-top: 80px; min-height: calc(100vh - 200px);">
+    <div class="container-fluid px-4" style="margin-top: 30px; min-height: calc(100vh - 200px);">
         <div class="row">
             <div class="col-12">
                 <!-- Page Header -->
@@ -134,7 +134,7 @@
                 </div>
 
                 <!-- Page Content -->
-                <div class="mb-5">
+                <div class="mb-5 main-content">
                     @yield('content')
                 </div>
             </div>
@@ -185,24 +185,11 @@
 
     <!-- <script src="/assets/extensions/choices.js/public/assets/scripts/choices.js"></script>
     <script src="/assets/static/js/pages/form-element-select.js"></script> -->
-    <script>
+   <script>
         $(document).ready(function() {
             // Logout functionality
             $('#logout').click(function() {
-                Swal.fire({
-                    title: 'Keluar dari Sistem?',
-                    text: "Anda akan keluar dari portal siswa",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#198754',
-                    cancelButtonColor: '#6c757d',
-                    confirmButtonText: 'Ya, Keluar',
-                    cancelButtonText: 'Batal'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        logoutUser();
-                    }
-                });
+                logoutUser();
             });
 
             // Auto-close navbar on mobile after clicking a link

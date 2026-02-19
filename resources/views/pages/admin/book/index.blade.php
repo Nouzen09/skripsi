@@ -113,7 +113,6 @@
             var id = $(this).data('id');
             var route = "{{ route('admin.book.destroy', ':id') }}";
             route = route.replace(':id', id);
-            console.log(route);
             deleteDataAjaxV2(route, table);
         });
     })

@@ -243,6 +243,48 @@ function deleteDataAjaxV2(url) {
     });
 }
 
+function updateStatusAjaxV2(url, table, newStatus = null, message = null) {
+    let confirmText = message || "Data akan diupdate dan tidak dapat dibatalkan!";
+    let confirmTitle = "Konfirmasi Update Status?";
+
+    Swal.fire({
+        title: confirmTitle,
+        text: confirmText,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Ya, Update!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $.ajax({
+                url: url,
+                method: 'POST',          // atau 'PUT' kalau route pakai PUT
+                data: { 
+                    _method: 'PUT',      // kalau route pakai PUT/PATCH (Laravel spoofing)
+                    status: newStatus    // misal: 'cancelled', 0, 1, 'approved', dll
+                    // tambah data lain kalau perlu, misal: reason: '...'
+                },
+                success: function(response) {
+                    Swal.fire('Berhasil!', response.message, 'success');
+                    // Swal.fire('Berhasil!', response.message || 'Status berhasil diupdate.', 'success');
+                    table.ajax.reload(null, false);  // reload tanpa reset paging
+                },
+                error: function(xhr) {
+                    let errorMsg = xhr.responseJSON?.message || 'Terjadi kesalahan server.';
+                    Swal.fire('Gagal', errorMsg, 'error');
+                }
+            });
+        }
+    });
+}
+
 function logoutUser() {
     Swal.fire({
         title: 'Apakah anda yakin?',

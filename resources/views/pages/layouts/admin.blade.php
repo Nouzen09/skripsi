@@ -70,14 +70,14 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('admin/book-shelf*') ? 'active' : '' }}" 
-                           href="{{ route('admin.book-shelf.index') ?? '#' }}">
+                        <a class="nav-link {{ request()->is('admin/shelf*') ? 'active' : '' }}" 
+                           href="{{ route('admin.shelf.index') ?? '#' }}">
                             <i class="bi bi-bookshelf me-1"></i>Rak
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('admin/borrowing*') ? 'active' : '' }}" 
-                           href="{{ route('admin.borrowing.index') ?? '#' }}">
+                        <a class="nav-link {{ request()->is('admin/loan*') ? 'active' : '' }}" 
+                           href="{{ route('admin.loan.index') ?? '#' }}">
                             <i class="bi bi-arrow-left-right me-1"></i>Peminjaman
                         </a>
                     </li>
@@ -87,12 +87,12 @@
                             <i class="bi bi-people-fill me-1"></i>Data Siswa
                         </a>
                     </li>
-                    <li class="nav-item">
+                    <!-- <li class="nav-item">
                         <a class="nav-link {{ request()->is('admin/report*') ? 'active' : '' }}" 
                            href="{{ route('admin.report.index') ?? '#' }}">
                             <i class="bi bi-file-earmark-text-fill me-1"></i>Laporan
                         </a>
-                    </li>
+                    </li> -->
                 </ul>
 
                 <!-- User Profile Dropdown -->
@@ -137,6 +137,7 @@
     </nav>
 
     <!-- MAIN CONTENT -->
+    <!-- <div class="container" style="margin-top: 80px; min-height: calc(100vh - 200px);"> -->
     <div class="container-fluid p-4">
         <div class="row" >
             <div class="col-12">

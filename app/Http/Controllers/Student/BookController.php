@@ -1,18 +1,23 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class BorrowingController extends Controller
+class BookController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $books = \App\Models\Book::query()
+        ->filterable($request->only(['search', 'category_id', 'shelf_id', 'available']))
+        ->paginate(10);
+        $categories = \App\Models\Category::all();
+        $shelves = \App\Models\Shelf::all();
+        return view('pages.student.book.index', compact('books', 'categories', 'shelves'));
     }
 
     /**

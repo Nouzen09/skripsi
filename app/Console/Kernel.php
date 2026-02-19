@@ -12,7 +12,13 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Jalankan setiap hari jam 08:00 pagi (WIB)
+        $schedule->command('reminders:send-daily')
+                ->dailyAt('08:00')
+                ->timezone('Asia/Jakarta');
+
+        // Optional: cek setiap jam untuk overdue baru (kalau mau lebih agresif)
+        // $schedule->command('reminders:send-daily')->hourly();
     }
 
     /**

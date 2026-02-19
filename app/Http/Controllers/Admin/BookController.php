@@ -28,7 +28,8 @@ class BookController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('cover_image', function($row){
-                    return '<img src="'.$row->cover_image.'" class="img-fluid rounded" style="width: 50px; height: 75px; object-fit: cover;">';
+                    $urlImage = $row->cover_image ?? asset('images/no-image.png');
+                    return '<img src="'.$urlImage.'" class="img-fluid rounded" style="width: 50px; height: 75px; object-fit: cover;">';
                 })
                 ->addColumn('category', function($row){
                     return $row->category->name ?? '-';
@@ -129,7 +130,7 @@ class BookController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Book $book)
+    public function update(BookRequest $request, Book $book)
     {
         $bookData = new BookDTO(
             title: $request->title,
@@ -158,12 +159,10 @@ class BookController extends Controller
     {
         $this->bookService->deleteCoverImage($book);
         $book->delete();
-
-        if (request()->ajax() || request()->wantsJson()) {
-            return response()->json([
-                'success' => true,
-                'message' => 'Data berhasil dihapus'
-            ]);
-        }
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Data berhasil dihapus'
+        ]);
     }
 }
