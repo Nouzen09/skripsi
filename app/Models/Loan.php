@@ -41,6 +41,11 @@ class Loan extends Model
         return $query->whereIn('status', [Status::LOANED, Status::RESERVED]);
     }
 
+    public function scopeIsLate($query)
+    {
+        return $query->where('due_date', '<', now())->where('status', Status::LOANED);
+    }
+
     public function scopeIsHistory($query)
     {
         return  $query->whereIn('status', [Status::RETURNED, Status::CANCELED, Status::OVERDUE]);

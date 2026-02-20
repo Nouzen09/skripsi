@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\File;
-use App\Models\Teacher;
+use App\Models\Book;
+use App\Models\Loan;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -13,8 +14,24 @@ class DashboardController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {       
-        return view('pages.admin.index');
+    {   
+        $totalBooks = Book::count();
+        $totalStudents = User::query()->siswa()->count();
+        $totalLoansActive = Loan::query()->isActive()->count();
+        $totalLoansLate = Loan::query()->isLate()->count();
+
+        $latestLoans = Loan::query()->latest()->take(5)->get();
+
+        $lowStockBooks = Book::query()
+        ->where(function ($query) {
+            $query->where('stock_total', '<=', 5)
+                ->orWhereHas('loans', function ($loanQuery) {
+                    $loanQuery->where('status', 'loaned');
+                }, '>=', 1);
+        })
+        ->get();
+        return view('pages.admin.index', compact('totalBooks', 'totalStudents', 'totalLoansActive', 'totalLoansLate', 'latestLoans', 'lowStockBooks'));
+
     }
 
     /**

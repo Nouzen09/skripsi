@@ -6,10 +6,6 @@
 @section('content')
 <div class="row">
     <div class="col-12">
-        <!-- Header Section -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="mb-0 fw-bold">Daftar Riwayat Peminjaman Buku</h4>
-        </div>
 
         <!-- Table Card -->
         @session('success')

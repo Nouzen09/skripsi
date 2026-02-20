@@ -6,10 +6,6 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="mb-4">
-        <h1 class="h3 mb-2 fw-bold">Daftar Buku</h1>
-        <p class="text-muted mb-0">Temukan dan pinjam buku yang Anda inginkan</p>
-    </div>
 
     @session('success')
         <div class="alert alert-light-success color-success mb-3" id="alert-static-custom"><i class="bi bi-check-circle"></i> {{ session('success') }}</div>
