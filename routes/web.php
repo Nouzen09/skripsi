@@ -7,7 +7,9 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LoanController;
 use App\Http\Controllers\Student\LoanController as StudentLoanController;
 use App\Http\Controllers\Admin\PasswordController;
+use App\Http\Controllers\Student\PasswordController as StudentPasswordController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Student\ProfileController as StudentProfileController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ShelfController;
 use App\Http\Controllers\Admin\StudentController;
@@ -68,8 +70,8 @@ Route::middleware(['auth', 'role:admin'])->name('admin.')->prefix('admin')->grou
 
 Route::middleware(['auth', 'role:student'])->name('student.')->prefix('student')->group(function () {
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
-    Route::resource('profile', ProfileController::class);
-    Route::resource('password', PasswordController::class);
+    Route::resource('profile', StudentProfileController::class);
+    Route::resource('password', StudentPasswordController::class);
     Route::resource('book', StudentBookController::class);
     Route::resource('history', HistoryController::class);
     Route::get('/loan', [StudentLoanController::class, 'index'])->name('loan.index');

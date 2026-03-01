@@ -41,6 +41,20 @@ Breadcrumbs::for('student.history.show', function (BreadcrumbTrail $trail, $hist
     $trail->push('Detail', route('student.history.show', $historyId));
 });
 
+Breadcrumbs::for('student.profile.index', function (BreadcrumbTrail $trail) {
+    $trail->push('Profile', route('student.profile.index'));
+});
+
+Breadcrumbs::for('student.profile.edit', function (BreadcrumbTrail $trail, $profileId) {
+    $trail->parent('student.profile.index');
+    $trail->push('Edit Profile', route('student.profile.edit', $profileId));
+});
+
+Breadcrumbs::for('student.password.edit', function (BreadcrumbTrail $trail, $passwordId) {
+    $trail->parent('student.profile.index');
+    $trail->push('Edit Password', route('student.password.edit', $passwordId));
+});
+
 // end siswa
 
 // start admin
@@ -137,4 +151,18 @@ Breadcrumbs::for('admin.student.edit', function (BreadcrumbTrail $trail, $studen
 Breadcrumbs::for('admin.student.change-password', function (BreadcrumbTrail $trail, $studentId) {
     $trail->parent('admin.student.index');
     $trail->push('Ubah Password', route('admin.student.change-password', $studentId));
+});
+
+Breadcrumbs::for('admin.profile.index', function (BreadcrumbTrail $trail) {
+    $trail->push('Profile', route('admin.profile.index'));
+});
+
+Breadcrumbs::for('admin.profile.edit', function (BreadcrumbTrail $trail, $profileId) {
+    $trail->parent('admin.profile.index');
+    $trail->push('Edit Profile', route('admin.profile.edit', $profileId));
+});
+
+Breadcrumbs::for('admin.password.edit', function (BreadcrumbTrail $trail, $passwordId) {
+    $trail->parent('admin.profile.index');
+    $trail->push('Edit Password', route('admin.password.edit', $passwordId));
 });

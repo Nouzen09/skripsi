@@ -4,11 +4,11 @@ namespace App\Enums;
 
 enum Status: string
 {
-    case LOANED = 'loaned';
     case RESERVED = 'reserved';
+    case LOANED = 'loaned';
     case RETURNED = 'returned';
-    case CANCELED = 'canceled';
     case OVERDUE = 'overdue';
+    case CANCELED = 'canceled';
 
     public function label(): string
     {

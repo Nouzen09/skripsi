@@ -38,13 +38,13 @@
 
                         <!-- Deskripsi -->
                         <div class="col-md-6 mb-3 ps-2">
-                            <label for="description" class="form-label">Deskripsi</label>
-                            <textarea class="form-control @error('description') is-invalid @enderror" 
-                                      id="description" 
-                                      name="description" 
+                            <label for="location_description" class="form-label">Deskripsi</label>
+                            <textarea class="form-control @error('location_description') is-invalid @enderror" 
+                                      id="location_description" 
+                                      name="location_description" 
                                       rows="4" 
-                                      placeholder="Masukkan deskripsi rak">{{ old('description') }}</textarea>
-                            @error('description')
+                                      placeholder="Masukkan deskripsi rak">{{ old('location_description') }}</textarea>
+                            @error('location_description')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>

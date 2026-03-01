@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\DTO\LoanDTO;
+use App\Enums\Status;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LoanRequest;
 use App\Models\Book;
@@ -29,10 +30,20 @@ class LoanController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function($row){
-                    $action = '<button type="button" data-id="' . $row->id . '" id="delete" class="btn btn-danger btn-sm"><i class="bi bi-trash me-1"></i>Hapus</button>
-                    ';
-                    $action .= '<a href="' . route('admin.loan.return.create', $row->id) . '" class="btn btn-primary btn-sm"><i class="bi bi-arrow-counterclockwise me-1"></i>Pengembalian</a>
-                    ';
+                    $url = $row->status === Status::LOANED 
+                        ? route('admin.loan.return.create', $row->id)
+                        : '#';
+    
+                    $disabled = $row->status !== Status::LOANED ? 'disabled pointer-events-none opacity-50' : '';
+                    $action = '<button type="button" data-id="' . $row->id . '" id="delete" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash me-1"></i>Hapus
+                                </button>';
+
+                    $action .= '<a href="' . $url . '" 
+                                    class="btn btn-primary btn-sm ' . $disabled . '">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>Pengembalian
+                                </a>';
+
                     return '
                         <div class="d-flex gap-2">
                             '.$action.'
@@ -126,8 +137,14 @@ class LoanController extends Controller
      */
     public function destroy(Loan $loan)
     {
-        $loan->delete();
+        if($loan->status !== Status::RESERVED) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Data tidak dapat dihapus karena status buku bukan "Dipesan"'
+            ], 400);
+        }
 
+        $loan->delete();
         return response()->json([
             'success' => true,
             'message' => 'Data berhasil dihapus'

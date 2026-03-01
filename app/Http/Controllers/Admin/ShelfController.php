@@ -53,12 +53,12 @@ class ShelfController extends Controller
     {   
         $request->validate([
             'name' => 'required|string|max:255|unique:shelves,name',
-            'description' => 'nullable|string|max:1000',
+            'location_description' => 'nullable|string|max:1000',
         ]);
 
         Shelf::create([
             'name' => $request->name,
-            'description' => $request->description,
+            'location_description' => $request->location_description,
         ]);
         
         return redirect()->route('admin.shelf.index')->with('success', 'Rak berhasil ditambahkan');
@@ -87,12 +87,12 @@ class ShelfController extends Controller
     {   
         $request->validate([
             'name' => 'required|string|max:255|unique:shelves,name,' . $shelf->id,
-            'description' => 'nullable|string|max:1000',
+            'location_description' => 'nullable|string|max:1000',
         ]);
 
         $shelf->update([
             'name' => $request->name,
-            'description' => $request->description,
+            'location_description' => $request->location_description,
         ]);
 
         return redirect()->route('admin.shelf.index')->with('success', 'Rak berhasil diubah');

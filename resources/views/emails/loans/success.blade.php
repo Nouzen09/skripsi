@@ -99,7 +99,7 @@
 
         <p>Mohon kembalikan buku tepat waktu agar tidak dikenakan denda keterlambatan. Anda bisa cek status peminjaman kapan saja di akun Anda.</p>
 
-        <a href="{{ url('/peminjaman/saya') }}" class="button">Lihat Status Peminjaman</a>
+        <a href="{{ url('/student/loan/'.$id) }}" class="button">Lihat Status Peminjaman</a>
 
         <p>Terima kasih dan selamat membaca!</p>
     </div>

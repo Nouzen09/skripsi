@@ -89,7 +89,10 @@ class LoanController extends Controller
      * Display the specified resource.
      */
     public function show(Loan $loan)
-    {
+    {   
+        if($loan->user_id !== auth()->id()) {
+            abort(403);
+        }
         return view('pages.student.loan.show', compact('loan'));
     }
 

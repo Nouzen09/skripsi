@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PasswordController extends Controller
@@ -42,17 +43,25 @@ class PasswordController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(User $password)
     {
-        //
+        return view('pages.admin.password.edit', compact('password'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, User $password)
     {
-        //
+        $request->validate([
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $password->update([
+            'password' => bcrypt($request->password),
+        ]);
+
+        return redirect()->route('admin.profile.index')->with('success', 'Password berhasil diperbarui.');
     }
 
     /**

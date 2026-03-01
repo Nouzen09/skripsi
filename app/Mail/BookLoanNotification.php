@@ -52,6 +52,7 @@ class BookLoanNotification extends Mailable
                 'loan_date' => $this->loan->loaned_date->format('d M Y'),
                 'due_date' => $this->loan->due_date->format('d M Y'),
                 'code' => $this->loan->code,
+                'id' => $this->loan->id,
                 ]
         );
     }
