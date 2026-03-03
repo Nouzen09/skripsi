@@ -60,7 +60,7 @@
                         </tr>
                         <tr>
                             <th class="text-muted">Rak</th>
-                            <td>{{ $loan->book->rack ?? '-' }}</td>
+                            <td>{{ $loan->book?->shelf?->name ?? '-' }}</td>
                         </tr>
                     </table>
                 </div>
