@@ -37,7 +37,7 @@
 
                     <div class="col-md-3">
                         <label for="category" class="form-label fw-semibold">Kategori</label>
-                        <select class="form-select" id="category" name="category">
+                        <select class="form-select" id="category" name="category_id">
                             <option value="">Semua Kategori</option>
                             @foreach($categories as $category)
                                 <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
@@ -49,7 +49,7 @@
 
                     <div class="col-md-3">
                         <label for="shelf" class="form-label fw-semibold">Rak</label>
-                        <select class="form-select" id="shelf" name="shelf">
+                        <select class="form-select" id="shelf" name="shelf_id">
                             <option value="">Semua Rak</option>
                             @foreach($shelves as $shelf)
                                 <option value="{{ $shelf->id }}" {{ request('shelf') == $shelf->id ? 'selected' : '' }}>

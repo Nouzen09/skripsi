@@ -108,17 +108,17 @@
                         <label for="due_date" class="form-label fw-semibold">
                             Tanggal Pengembalian
                         </label>
-                        <input
+                         <input
                             type="date"
-                            class="form-control"
+                            class="form-control @error('due_date') is-invalid @enderror"
                             id="due_date"
                             name="due_date"
-                            readonly
+                            value="{{ old('due_date') }}"
+                            required
                         >
-                        <div class="form-text">
-                            <i class="bi bi-info-circle me-1"></i>
-                            Tanggal pengembalian otomatis 14 hari dari tanggal peminjaman.
-                        </div>
+                        @error('due_date')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
 
@@ -142,18 +142,4 @@
         </div>
     </div>
 </div>
-@push('scripts')
-    <script>
-        document.getElementById('loaned_date').addEventListener('change', function() {
-            const loanDate = new Date(this.value);
-            if (isNaN(loanDate)) {
-                document.getElementById('due_date').value = '';
-                return;
-            }
-            const dueDate = new Date(loanDate);
-            dueDate.setDate(dueDate.getDate() + 14);
-            document.getElementById('due_date').value = dueDate.toISOString().split('T')[0];
-        });
-    </script>
-@endpush
 @endsection
